@@ -1,0 +1,1 @@
+Reproduction of a crash in android when using net10 with certain optimisations
