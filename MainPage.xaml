@@ -3,8 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReproApp.MainPage">
 
-    <ScrollView>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
         <VerticalStackLayout
+            Grid.Column="0"
             Padding="30,0"
             Spacing="25"
             VerticalOptions="Center">
@@ -74,6 +80,9 @@
                 HorizontalTextAlignment="Center" />
 
         </VerticalStackLayout>
-    </ScrollView>
+
+        <WebView x:Name="StatsWebView" Grid.Column="1" />
+
+    </Grid>
 
 </ContentPage>

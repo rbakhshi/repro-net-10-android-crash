@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 
 namespace ReproApp;
@@ -26,10 +27,14 @@ public class ReaderService
                 await Task.Delay(TimeSpan.FromSeconds(20), _ct);
 
                 using var db = new AppDbContext(_dbPath);
-                var rowCount = await db.Data.CountAsync(_ct);
+                var data = await db.Data.ToArrayAsync(_ct);
+                foreach (var dataRecord in data)
+                {
+                    _ = JsonSerializer.Deserialize<SamplePayload>(dataRecord.Text);
+                }
 
                 cycleCount++;
-                Utils.Log($"Reader: cycle {cycleCount} — {rowCount} rows in table.");
+                Utils.Log($"Reader: cycle {cycleCount} — {data.Length} rows in table.");
                 _onCycleCompleted(cycleCount, DateTime.Now);
             }
             catch (OperationCanceledException)

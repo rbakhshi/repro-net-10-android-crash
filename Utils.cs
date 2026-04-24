@@ -11,7 +11,7 @@ public static class Utils
 #if ANDROID
         Android.Util.Log.Info(Tag, message);
 #elif IOS
-        Foundation.NSLog($"[{Tag}] {message}");
+        CoreFoundation.OSLog.Default.Log(CoreFoundation.OSLogLevel.Info, $"[{Tag}] {message}");
 #endif
     }
 }

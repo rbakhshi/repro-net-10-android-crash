@@ -60,6 +60,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(TargetFramework.Contains('-ios'))">
+		<UseInterpreter>True</UseInterpreter>
 		<DefineConstants>$(DefineConstants);IOS</DefineConstants>
 		<!-- Suggested by BrzVlad in https://github.com/dotnet/runtime/issues/126448 to reproduce SIGSEGV faster -->
 		<MtouchExtraArgs>--setenv=MONO_INTERPRETER_OPTIONS=-tiering</MtouchExtraArgs>
