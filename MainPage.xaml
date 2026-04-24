@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReproApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Mono Interpreter Repro"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Writer: every 5 sec — deserializes JSON, writes 1000 rows&#10;Reader: every 20 sec — reads table, updates counter"
+                SemanticProperties.HeadingLevel="Level2"
+                HorizontalTextAlignment="Center"
+                FontSize="14" />
+
+            <Frame Padding="20" CornerRadius="10" BorderColor="Gray" BackgroundColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Writer"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="WriterCycleCountLabel"
+                        Text="Write cycles: 0"
+                        FontSize="18"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="WriterRowsLabel"
+                        Text="Rows written last cycle: —"
+                        FontSize="14"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="WriterLastCycleLabel"
+                        Text="Last write: —"
+                        FontSize="14"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="20" CornerRadius="10" BorderColor="Gray" BackgroundColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Reader"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="ReaderCycleCountLabel"
+                        Text="Read cycles: 0"
+                        FontSize="18"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        x:Name="ReaderLastCycleLabel"
+                        Text="Last read: —"
+                        FontSize="14"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Starting..."
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
